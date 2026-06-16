@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bay Optica – Жаркент</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:       #1A6FB5;
+      --blue-light: #E8F3FC;
+      --blue-mid:   #2E8FD8;
+      --white:      #FFFFFF;
+      --gray-soft:  #F5F8FB;
+      --gray-text:  #5A6A7A;
+      --dark:       #0E2A42;
+      --radius:     14px;
+      --shadow:     0 4px 24px rgba(26,111,181,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--blue-light);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(26,111,181,0.07);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .nav-logo .eye-icon {
+      width: 36px; height: 36px;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo .eye-icon svg { width: 20px; height: 20px; fill: white; }
+    .nav-logo span {
+      font-size: 1.2rem; font-weight: 700;
+      color: var(--blue); letter-spacing: -0.3px;
+    }
+    .nav-cta {
+      display: flex; gap: 8px;
+    }
+    .btn-nav {
+      padding: 8px 16px; border-radius: 50px; font-size: 0.82rem;
+      font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: all .2s;
+    }
+    .btn-nav.call {
+      background: var(--blue-light); color: var(--blue);
+      border: 1.5px solid var(--blue);
+    }
+    .btn-nav.call:hover { background: var(--blue); color: white; }
+    .btn-nav.wa {
+      background: #25D366; color: white; border: none;
+    }
+    .btn-nav.wa:hover { background: #1ebe5e; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(140deg, #1A6FB5 0%, #2E8FD8 60%, #60B8F0 100%);
+      color: white;
+      padding: 64px 20px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(255,255,255,0.12) 0%, transparent 60%);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 50px;
+      padding: 5px 16px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.8px;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 8vw, 3.2rem);
+      font-weight: 800; line-height: 1.15;
+      letter-spacing: -0.5px; margin-bottom: 14px;
+    }
+    .hero h1 span { opacity: 0.75; font-weight: 400; }
+    .hero p {
+      font-size: clamp(0.95rem, 3vw, 1.15rem);
+      opacity: 0.88; max-width: 420px; margin: 0 auto 32px;
+    }
+    .hero-actions {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn-hero {
+      padding: 14px 28px; border-radius: 50px;
+      font-size: 0.95rem; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-hero:active { transform: scale(0.97); }
+    .btn-hero.primary {
+      background: white; color: var(--blue);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+    }
+    .btn-hero.primary:hover { box-shadow: 0 6px 28px rgba(0,0,0,0.24); }
+    .btn-hero.secondary {
+      background: #25D366; color: white;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.30);
+    }
+    .btn-hero.secondary:hover { background: #1ebe5e; }
+
+    /* ── HOURS STRIP ── */
+    .hours-strip {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 0.9rem;
+      letter-spacing: 0.2px;
+    }
+    .hours-strip strong { color: #60C8F5; }
+
+    /* ── SECTION ── */
+    section { padding: 60px 20px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px;
+      text-transform: uppercase; color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 5vw, 2rem);
+      font-weight: 800; line-height: 1.2;
+      color: var(--dark); margin-bottom: 8px;
+    }
+    .section-sub {
+      font-size: 0.95rem; color: var(--gray-text);
+      margin-bottom: 36px;
+    }
+
+    /* ── SERVICES ── */
+    .services-bg { background: var(--gray-soft); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--blue-light);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 32px rgba(26,111,181,0.15);
+    }
+    .service-card .icon {
+      width: 56px; height: 56px;
+      background: var(--blue-light);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.6rem;
+    }
+    .service-card h3 {
+      font-size: 1rem; font-weight: 700;
+      color: var(--dark); margin-bottom: 6px;
+    }
+    .service-card p {
+      font-size: 0.83rem; color: var(--gray-text); line-height: 1.5;
+    }
+
+    /* ── ADDRESSES ── */
+    .address-list { display: flex; flex-direction: column; gap: 16px; }
+    .address-card {
+      background: var(--blue-light);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      display: flex; gap: 16px; align-items: flex-start;
+      border: 1px solid rgba(26,111,181,0.12);
+    }
+    .address-card .pin {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--blue);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: white;
+    }
+    .address-card .addr-body strong {
+      display: block; font-size: 0.95rem;
+      font-weight: 700; color: var(--dark); margin-bottom: 2px;
+    }
+    .address-card .addr-body span {
+      font-size: 0.83rem; color: var(--gray-text);
+    }
+
+    /* ── CONTACT ── */
+    .contact-bg { background: var(--dark); color: white; }
+    .contact-bg .section-title { color: white; }
+    .contact-bg .section-sub { color: rgba(255,255,255,0.6); }
+    .contact-box {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+    .phone-number {
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
+      font-weight: 800; letter-spacing: -0.5px;
+      color: #60C8F5;
+      text-decoration: none;
+      display: block; margin-bottom: 6px;
+    }
+    .phone-number:hover { color: #90D8FF; }
+    .phone-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-bottom: 24px; }
+    .contact-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-contact {
+      flex: 1; min-width: 140px;
+      padding: 14px 20px; border-radius: 50px;
+      font-size: 0.9rem; font-weight: 700;
+      text-decoration: none; text-align: center;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform .15s, filter .15s;
+    }
+    .btn-contact:active { transform: scale(0.97); }
+    .btn-contact.call { background: var(--blue); color: white; }
+    .btn-contact.call:hover { filter: brightness(1.15); }
+    .btn-contact.wa { background: #25D366; color: white; }
+    .btn-contact.wa:hover { background: #1ebe5e; }
+
+    /* Hours detail */
+    .hours-detail {
+      margin-top: 24px;
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .hours-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #4ade80; flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(74,222,128,0.25);
+    }
+    .hours-detail span { font-size: 0.88rem; color: rgba(255,255,255,0.7); }
+    .hours-detail strong { color: white; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      background: #081828;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.78rem;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 400px) {
+      .nav-logo span { font-size: 1rem; }
+      .btn-nav { padding: 7px 12px; font-size: 0.77rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="eye-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5C21.27 7.61 17 4.5 12 4.5zm0 12.5a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+      </svg>
+    </div>
+    <span>Bay Optica</span>
+  </a>
+  <div class="nav-cta">
+    <a class="btn-nav call" href="tel:+77080096848">📞 Қоңырау</a>
+    <a class="btn-nav wa" href="https://wa.me/77080096848" target="_blank">WhatsApp</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Жаркент • Оптика</div>
+  <h1>Bay Optica<br><span>Сіздің көруіңіз —<br>біздің мамандығымыз</span></h1>
+  <p>Кәсіби көру тексеруі, сапалы көзілдірік және контакт линзалары. Демалыссыз, күн сайын.</p>
+  <div class="hero-actions">
+    <a class="btn-hero primary" href="tel:+77080096848">
+      📞 Қоңырау шалу
+    </a>
+    <a class="btn-hero secondary" href="https://wa.me/77080096848" target="_blank">
+      💬 WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- HOURS STRIP -->
+<div class="hours-strip">
+  Жұмыс уақыты: <strong>Күн сайын, 09:00 – 18:00</strong> · Демалыссыз
+</div>
+
+<!-- SERVICES -->
+<section class="services-bg">
+  <div class="container">
+    <div class="section-label">Қызметтер</div>
+    <h2 class="section-title">Не ұсынамыз?</h2>
+    <p class="section-sub">Барлық қызмет бір жерде — жылдам және кәсіби.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="icon">👁️</div>
+        <h3>Көруді тексеру</h3>
+        <p>Заманауи жабдықпен дәл диагностика және көру өткірлігін анықтау.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🕶️</div>
+        <h3>Көзілдірік таңдау</h3>
+        <p>Кең ассортимент: рецептті, күн көзілдіріктері, әртүрлі жақтаулар.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="icon">🔵</div>
+        <h3>Контакт линзалар</h3>
+        <p>Тәулік, ай сайынғы және түрлі-түсті линзалар кәсіби таңдаумен.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADDRESSES -->
+<section>
+  <div class="container">
+    <div class="section-label">Мекенжай</div>
+    <h2 class="section-title">Біз қайдамыз?</h2>
+    <p class="section-sub">Жаркент қаласында екі ыңғайлы нүкте.</p>
+
+    <div class="address-list">
+
+      <div class="address-card">
+        <div class="pin">📍</div>
+        <div class="addr-body">
+          <strong>1-нүкте: Головацкий көшесі</strong>
+          <span>Проспектіден төмен, Жаркент</span>
+        </div>
+      </div>
+
+      <div class="address-card">
+        <div class="pin">📍</div>
+        <div class="addr-body">
+          <strong>2-нүкте: Юлдашев / Пащенко көшесі</strong>
+          <span>Жаркент қаласы</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-bg">
+  <div class="container">
+    <div class="section-label" style="color:#60C8F5;">Байланыс</div>
+    <h2 class="section-title">Хабарласыңыз</h2>
+    <p class="section-sub">Сұрақтарыңыз болса — бізге қоңырау шалыңыз немесе WhatsApp жазыңыз.</p>
+
+    <div class="contact-box">
+      <a class="phone-number" href="tel:+77080096848">+7 708 009 6848</a>
+      <div class="phone-label">Телефон / WhatsApp</div>
+
+      <div class="contact-btns">
+        <a class="btn-contact call" href="tel:+77080096848">📞 Қоңырау шалу</a>
+        <a class="btn-contact wa" href="https://wa.me/77080096848" target="_blank">💬 WhatsApp</a>
+      </div>
+
+      <div class="hours-detail">
+        <div class="hours-dot"></div>
+        <span>Жұмыс уақыты: <strong>09:00 – 18:00</strong> · Күн сайын, демалыссыз</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2025 Bay Optica · Жаркент, Қазақстан
+</footer>
+
+</body>
+</html>
